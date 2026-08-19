@@ -21,6 +21,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <head>
                 {/* PrimeReact changeTheme() requiere #theme-css; no usar solo metadata API */}
                 {/* eslint-disable-next-line @next/next/no-css-tags */}
+                
                 <link id="theme-css" href="/themes/lara-light-indigo/theme.css" rel="stylesheet" />
             </head>
             <body>

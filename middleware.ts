@@ -57,6 +57,13 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(redirectUrl);
     }
 
+    // Si la ruta es /register, redirigir a /login o al inicio
+    if (pathname === '/auth/register') {
+        const redirectUrl = request.nextUrl.clone();
+        redirectUrl.pathname = '/auth/login';
+        return NextResponse.redirect(redirectUrl);
+    }
+
     if (user && (pathname === '/auth/login' || pathname === '/auth/register')) {
         return NextResponse.redirect(new URL('/', request.url));
     }
@@ -65,5 +72,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)']
+    matcher: ['/((?!_next/static|_next/image|favicon.ico|themes|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)']
 };

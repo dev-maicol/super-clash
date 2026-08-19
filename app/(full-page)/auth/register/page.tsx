@@ -69,11 +69,11 @@ export default function RegisterPage() {
                         {error && <Message className="w-full mb-4" severity="error" text={error} />}
                         {info && <Message className="w-full mb-4" severity="success" text={info} />}
                         <label className="block text-900 font-medium mb-2">Nombre</label>
-                        <InputText value={nombre} onChange={(e) => setNombre(e.target.value)} className="w-full md:w-30rem mb-4" style={{ padding: '1rem' }} />
+                        <InputText value={nombre} onChange={(e) => setNombre(e.target.value)} className="w-full mb-4" style={{ padding: '1rem' }} />
                         <label className="block text-900 font-medium mb-2">Correo</label>
-                        <InputText type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full md:w-30rem mb-4" style={{ padding: '1rem' }} />
+                        <InputText type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full  mb-4" style={{ padding: '1rem' }} />
                         <label className="block text-900 font-medium mb-2">Contraseña</label>
-                        <Password value={password} onChange={(e) => setPassword(e.target.value)} className="w-full mb-4" inputClassName="w-full p-3 md:w-30rem" toggleMask />
+                        <Password value={password} onChange={(e) => setPassword(e.target.value)} className="w-full mb-4" inputClassName="w-full p-3 " toggleMask />
                         <Button label="Registrarse" className="w-full p-3 text-xl" loading={loading} onClick={() => void signUp()} />
                         <p className="text-center mt-4 mb-0">
                             <Link href="/auth/login" style={{ color: 'var(--primary-color)' }} className="font-medium">
